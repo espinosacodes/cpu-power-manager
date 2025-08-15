@@ -1,0 +1,16 @@
+[Unit]
+Description=CPU Power Manager - Automatic power adjustment based on battery status
+After=graphical-session.target
+Wants=graphical-session.target
+
+[Service]
+Type=simple
+User=santiago
+ExecStart=/home/santiago/cpu_power_manager.sh monitor
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target
